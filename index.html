@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نُوَر | منصة التعلم الذكي</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="style.css" /> 
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#">نُو<span>َر</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" title="toggle navigation menu">
+      <i class="bi bi-list navbar-icon"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#courses">الكورسات</a></li>
+        <li class="nav-item"><a class="nav-link" href="#features">المميزات</a></li>
+        <li class="nav-item"><a class="nav-link" href="#instructors">المدربين</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pricing">الباقات</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faq">الأسئلة</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <a href="#" class="nav-link">تسجيل الدخول</a>
+        <a href="#" class="nav-link btn-nav">ابدأ مجاناً</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <div class="hero-badge">
+          <i class="bi bi-lightning-charge-fill"></i>
+          منصة التعلم الأولى في الوطن العربي
+        </div>
+        <h1 class="hero-title">
+          تعلّم بذكاء،<br />
+          وابنِ مستقبلك<br />
+          مع <span class="highlight">نُوَر</span>
+        </h1>
+        <p class="hero-sub">
+          أكثر من ٥٠٠ كورس متخصص في التقنية، التصميم، الأعمال والمزيد.
+          تعلّم بوتيرتك، واحصل على شهادات معتمدة تفتح لك أبواب الفرص.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary-main" onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">
+            <i class="bi bi-play-circle-fill"></i>
+            استكشف الكورسات
+          </button>
+          <button class="btn-outline-main" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+            <i class="bi bi-info-circle"></i>
+            تعرف أكثر
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-num" data-target="50000">0</span>
+            <span class="stat-label">طالب نشط</span>
+          </div>
+          <div class="stat-item" style="border-right: 2px solid var(--border); border-left: 2px solid var(--border); padding: 0 32px;">
+            <span class="stat-num" data-target="500">0</span>
+            <span class="stat-label">كورس متخصص</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" data-target="98">0</span>
+            <span class="stat-label">نسبة الرضا %</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-visual">
+          <div class="hero-card-main">
+            <div class="d-flex align-items-center gap-3 mb-18" style="margin-bottom:18px">
+              <div style="width:46px;height:46px;border-radius:12px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:1.4rem;">🎯</div>
+              <div>
+                <div style="font-weight:700;font-size:0.95rem;color:var(--dark)">JavaScript المتقدم</div>
+                <div style="font-size:0.8rem;color:var(--muted)">الدرس ٨ من ٢٤</div>
+              </div>
+              <div class="ms-auto" style="font-size:0.85rem;font-weight:700;color:var(--primary)">٣٣٪</div>
+            </div>
+            <div class="course-progress-bar">
+              <div class="course-progress-fill" id="heroProgress" style="width:0%"></div>
+            </div>
+            <div style="margin-top:20px;display:flex;flex-direction:column;gap:10px;">
+              <div style="background:var(--surface);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px;border:1px solid var(--border);">
+                <i class="bi bi-play-circle-fill" style="color:var(--primary);font-size:1.1rem"></i>
+                <div style="flex:1">
+                  <div style="font-size:0.85rem;font-weight:600;color:var(--dark)">الـ Event Loop شرح كامل</div>
+                  <div style="font-size:0.76rem;color:var(--muted)">٢٤ دقيقة</div>
+                </div>
+                <i class="bi bi-check-circle-fill" style="color:var(--success);font-size:1rem"></i>
+              </div>
+              <div style="background:var(--primary);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px;">
+                <i class="bi bi-play-circle" style="color:#fff;font-size:1.1rem"></i>
+                <div style="flex:1">
+                  <div style="font-size:0.85rem;font-weight:600;color:#fff">Promises & Async/Await</div>
+                  <div style="font-size:0.76rem;color:rgba(255,255,255,0.75)">٣١ دقيقة</div>
+                </div>
+                <span style="font-size:0.7rem;background:rgba(255,255,255,0.2);color:#fff;padding:2px 8px;border-radius:50px;">جارٍ</span>
+              </div>
+              <div style="background:var(--surface);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px;border:1px solid var(--border);">
+                <i class="bi bi-play-circle" style="color:var(--muted);font-size:1.1rem"></i>
+                <div style="flex:1">
+                  <div style="font-size:0.85rem;font-weight:600;color:var(--muted)">Error Handling</div>
+                  <div style="font-size:0.76rem;color:var(--muted)">١٩ دقيقة</div>
+                </div>
+                <i class="bi bi-lock" style="color:var(--muted);font-size:0.95rem"></i>
+              </div>
+            </div>
+          </div>
+          <!-- Floating badges -->
+          <div class="floating-badge b1">
+            <div class="badge-icon" style="background:var(--accent-light);color:var(--accent)">🏆</div>
+            <div>
+              <div style="font-size:0.78rem;color:var(--muted)">إنجاز جديد</div>
+              <div style="font-size:0.86rem;color:var(--dark)">أكملت ٥ كورسات!</div>
+            </div>
+          </div>
+          <div class="floating-badge b2">
+            <div class="badge-icon" style="background:#F0FDF4;color:var(--success)">✅</div>
+            <div style="font-size:0.88rem;color:var(--dark)">+١٢ طالب اليوم</div>
+          </div>
+          <div class="floating-badge b3">
+            <div class="badge-icon" style="background:var(--primary-light);color:var(--primary)">⭐</div>
+            <div style="font-size:0.88rem;color:var(--dark)">تقييم ٤.٩</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUST STRIP ===== -->
+<div class="trust-strip">
+  <div class="container">
+    <p class="text-center mb-3" style="font-size:0.82rem;color:var(--muted);font-weight:600">موثوق من أكبر الشركات والمؤسسات</p>
+    <div class="trust-logos">
+      <span class="trust-logo">● MICROSOFT</span>
+      <span class="trust-logo">● GOOGLE</span>
+      <span class="trust-logo">● AMAZON</span>
+      <span class="trust-logo">● META</span>
+      <span class="trust-logo">● ORACLE</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FEATURES ===== -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="text-center mb-5 fade-in-up">
+      <div class="section-label">لماذا نُوَر؟</div>
+      <h2 class="section-title">تجربة تعليمية مختلفة تماماً</h2>
+      <p class="section-sub mx-auto">صمّمنا كل تفصيلة لتجعل تجربتك في التعلم ممتعة وفعّالة ومثمرة</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:var(--primary-light);color:var(--primary)"><i class="bi bi-camera-video-fill"></i></div>
+          <div class="feature-title">محتوى عالي الجودة</div>
+          <div class="feature-desc">فيديوهات بدقة 4K، صوت احترافي، ومحتوى محدّث باستمرار من قِبل خبراء متخصصين.</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#F0FDF4;color:var(--success)"><i class="bi bi-award-fill"></i></div>
+          <div class="feature-title">شهادات معتمدة</div>
+          <div class="feature-desc">احصل على شهادة إتمام معتمدة تُضاف مباشرة إلى ملفك على LinkedIn وتُعزز سيرتك الذاتية.</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:var(--accent-light);color:var(--accent)"><i class="bi bi-people-fill"></i></div>
+          <div class="feature-title">مجتمع داعم</div>
+          <div class="feature-desc">انضم إلى مجتمع من الطلاب والمدربين. ناقش، اسأل، وتعاون مع أكثر من ٥٠ ألف متعلم.</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#FDF4FF;color:var(--purple)"><i class="bi bi-phone-fill"></i></div>
+          <div class="feature-title">تعلّم في أي وقت</div>
+          <div class="feature-desc">التطبيق متاح على iOS وAndroid. تعلّم أثناء التنقل، حتى بدون إنترنت بنظام التحميل المسبق.</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#FFF0F0;color:#EF4444"><i class="bi bi-graph-up-arrow"></i></div>
+          <div class="feature-title">تتبع التقدم</div>
+          <div class="feature-desc">لوحة تحكم ذكية تُظهر تقدمك، ساعات التعلم، والمهارات التي اكتسبتها بشكل مرئي وواضح.</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#F0F9FF;color:#0EA5E9"><i class="bi bi-headset"></i></div>
+          <div class="feature-title">دعم على مدار الساعة</div>
+          <div class="feature-desc">فريق دعم متاح ٢٤/٧ بالعربية. لديك سؤال؟ سنجيبك خلال دقائق عبر الشات أو الإيميل.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COURSES ===== -->
+<section id="courses">
+  <div class="container">
+    <div class="d-flex align-items-end justify-content-between mb-5 fade-in-up flex-wrap gap-3">
+      <div>
+        <div class="section-label">أشهر الكورسات</div>
+        <h2 class="section-title mb-0">تعلّم من الأفضل</h2>
+      </div>
+      <a href="#" style="color:var(--primary);font-weight:700;font-size:0.9rem;text-decoration:none;">عرض جميع الكورسات <i class="bi bi-arrow-left"></i></a>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3 fade-in-up">
+        <div class="course-card">
+          <div class="course-thumb" style="background:#EFF6FF;">💻</div>
+          <div class="course-body">
+            <span class="course-tag" style="background:var(--primary-light);color:var(--primary)">برمجة</span>
+            <div class="course-name">Full Stack Web Development</div>
+            <div class="course-meta">
+              <span><i class="bi bi-star-fill" style="color:var(--accent)"></i> ٤.٩</span>
+              <span><i class="bi bi-people"></i> ٨,٢٠٠ طالب</span>
+            </div>
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="course-price"><small>١٩٩٩ ج</small>٩٩٩ ج</div>
+              <button style="background:var(--primary-light);color:var(--primary);border:none;border-radius:8px;padding:6px 14px;font-size:0.82rem;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;">التفاصيل</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 fade-in-up">
+        <div class="course-card">
+          <div class="course-thumb" style="background:#FDF4FF;">🎨</div>
+          <div class="course-body">
+            <span class="course-tag" style="background:#FDF4FF;color:var(--purple)">تصميم</span>
+            <div class="course-name">UI/UX Design من الصفر للاحتراف</div>
+            <div class="course-meta">
+              <span><i class="bi bi-star-fill" style="color:var(--accent)"></i> ٤.٨</span>
+              <span><i class="bi bi-people"></i> ٦,٥٠٠ طالب</span>
+            </div>
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="course-price"><small>١٥٩٩ ج</small>٧٩٩ ج</div>
+              <button style="background:#FDF4FF;color:var(--purple);border:none;border-radius:8px;padding:6px 14px;font-size:0.82rem;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;">التفاصيل</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 fade-in-up">
+        <div class="course-card">
+          <div class="course-thumb" style="background:#FFFBEB;">🤖</div>
+          <div class="course-body">
+            <span class="course-tag" style="background:var(--accent-light);color:#B45309)">ذكاء اصطناعي</span>
+            <div class="course-name">Machine Learning & AI عملياً</div>
+            <div class="course-meta">
+              <span><i class="bi bi-star-fill" style="color:var(--accent)"></i> ٤.٩</span>
+              <span><i class="bi bi-people"></i> ١٢,٠٠٠ طالب</span>
+            </div>
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="course-price"><small>٢٤٩٩ ج</small>١٢٩٩ ج</div>
+              <button style="background:var(--accent-light);color:#92400E;border:none;border-radius:8px;padding:6px 14px;font-size:0.82rem;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;">التفاصيل</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 fade-in-up">
+        <div class="course-card">
+          <div class="course-thumb" style="background:#F0FDF4;">📊</div>
+          <div class="course-body">
+            <span class="course-tag" style="background:#F0FDF4;color:var(--success)">أعمال</span>
+            <div class="course-name">Digital Marketing المتكامل</div>
+            <div class="course-meta">
+              <span><i class="bi bi-star-fill" style="color:var(--accent)"></i> ٤.٧</span>
+              <span><i class="bi bi-people"></i> ٩,٨٠٠ طالب</span>
+            </div>
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="course-price"><small>١٧٩٩ ج</small>٨٩٩ ج</div>
+              <button style="background:#F0FDF4;color:var(--success);border:none;border-radius:8px;padding:6px 14px;font-size:0.82rem;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;">التفاصيل</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INSTRUCTORS ===== -->
+<section class="instructors" id="instructors">
+  <div class="container">
+    <div class="text-center mb-5 fade-in-up">
+      <div class="section-label">فريق التدريس</div>
+      <h2 class="section-title">تعلّم من خبراء حقيقيين</h2>
+      <p class="section-sub mx-auto">مدربونا من أبرز المتخصصين في مجالاتهم، بخبرات تطبيقية حقيقية</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3 fade-in-up">
+        <div class="instructor-card">
+          <div class="instructor-avatar" style="background:var(--primary-light);color:var(--primary);">👨‍💻</div>
+          <div class="instructor-name">أحمد العمري</div>
+          <div class="instructor-role">Senior Full Stack Developer</div>
+          <div class="stars mb-2">★★★★★</div>
+          <div style="font-size:0.8rem;color:var(--muted)">٤.٩ · ١٢,٠٠٠ طالب</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 fade-in-up">
+        <div class="instructor-card">
+          <div class="instructor-avatar" style="background:#FDF4FF;color:var(--purple);">👩‍🎨</div>
+          <div class="instructor-name">سارة المنصور</div>
+          <div class="instructor-role">Lead UI/UX Designer</div>
+          <div class="stars mb-2">★★★★★</div>
+          <div style="font-size:0.8rem;color:var(--muted)">٤.٨ · ٨,٥٠٠ طالب</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 fade-in-up">
+        <div class="instructor-card">
+          <div class="instructor-avatar" style="background:var(--accent-light);color:#92400E;">🤖</div>
+          <div class="instructor-name">د. خالد إبراهيم</div>
+          <div class="instructor-role">AI Research Engineer</div>
+          <div class="stars mb-2">★★★★★</div>
+          <div style="font-size:0.8rem;color:var(--muted)">٤.٩ · ١٥,٢٠٠ طالب</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 fade-in-up">
+        <div class="instructor-card">
+          <div class="instructor-avatar" style="background:#F0FDF4;color:var(--success);">📈</div>
+          <div class="instructor-name">نورا الشمري</div>
+          <div class="instructor-role">Digital Marketing Strategist</div>
+          <div class="stars mb-2">★★★★★</div>
+          <div style="font-size:0.8rem;color:var(--muted)">٤.٧ · ١١,٠٠٠ طالب</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section>
+  <div class="container">
+    <div class="text-center mb-5 fade-in-up">
+      <div class="section-label">آراء الطلاب</div>
+      <h2 class="section-title">ماذا يقول طلابنا؟</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 fade-in-up">
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">منصة نُوَر غيّرت مساري المهني تماماً. بعد إتمام كورس Full Stack، حصلت على وظيفة بمرتب ضعف ما كنت أتقاضاه. المحتوى عملي ومباشر.</p>
+          <div class="testimonial-author">
+            <div class="t-avatar" style="background:var(--primary-light);color:var(--primary);">😊</div>
+            <div>
+              <div style="font-size:0.9rem;font-weight:700;color:var(--dark)">محمد حسن</div>
+              <div style="font-size:0.78rem;color:var(--muted)">مطور ويب · القاهرة</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in-up">
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">أنهيت كورس UI/UX في ٣ أشهر وأنا بجانب شغلي. الشرح سلس ومنظّم والمدربة سارة ترد على الأسئلة بسرعة. أنصح به كل مصمم مبتدئ.</p>
+          <div class="testimonial-author">
+            <div class="t-avatar" style="background:#FDF4FF;color:var(--purple);">😄</div>
+            <div>
+              <div style="font-size:0.9rem;font-weight:700;color:var(--dark)">رنا القحطاني</div>
+              <div style="font-size:0.78rem;color:var(--muted)">مصممة UI · الرياض</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in-up">
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">الشهادة اللي حصلت عليها من نُوَر فتحتلي باب مقابلة في شركة تقنية كبرى. جودة المحتوى عالية جداً والسعر ممتاز مقارنة بالمنصات الأجنبية.</p>
+          <div class="testimonial-author">
+            <div class="t-avatar" style="background:var(--accent-light);color:#92400E;">🧑</div>
+            <div>
+              <div style="font-size:0.9rem;font-weight:700;color:var(--dark)">فهد البلوي</div>
+              <div style="font-size:0.78rem;color:var(--muted)">مهندس AI · دبي</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="text-center mb-5 fade-in-up">
+      <div class="section-label">الباقات والأسعار</div>
+      <h2 class="section-title">ابدأ مجاناً، وطوّر وقتما تريد</h2>
+      <p class="section-sub mx-auto">اختر الباقة التي تناسب أهدافك. بدون أي رسوم خفية.</p>
+    </div>
+    <div class="row g-4 align-items-stretch justify-content-center">
+      <div class="col-md-4 fade-in-up">
+        <div class="pricing-card">
+          <div class="pricing-name">المجانية</div>
+          <div class="pricing-price">٠<span>/شهر</span></div>
+          <div class="pricing-desc">ابدأ رحلتك التعليمية بدون أي تكلفة</div>
+          <ul class="pricing-list">
+            <li><i class="bi bi-check-circle-fill"></i> الوصول لـ ٥٠ كورس مجاني</li>
+            <li><i class="bi bi-check-circle-fill"></i> شهادات إتمام أساسية</li>
+            <li><i class="bi bi-check-circle-fill"></i> مجتمع الطلاب</li>
+            <li class="off"><i class="bi bi-x-circle"></i> تحميل الفيديوهات</li>
+            <li class="off"><i class="bi bi-x-circle"></i> الكورسات المميزة</li>
+          </ul>
+          <button class="btn-pricing btn-pricing-outline">ابدأ مجاناً</button>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in-up">
+        <div class="pricing-card featured">
+          <span class="popular-badge">الأكثر شعبية ⭐</span>
+          <div class="pricing-name" style="color:var(--primary)">الاحترافية</div>
+          <div class="pricing-price" style="color:var(--primary)">٩٩<span>/شهر</span></div>
+          <div class="pricing-desc">للجادين في بناء مستقبلهم المهني</div>
+          <ul class="pricing-list">
+            <li><i class="bi bi-check-circle-fill"></i> الوصول لجميع الكورسات (٥٠٠+)</li>
+            <li><i class="bi bi-check-circle-fill"></i> شهادات معتمدة دولياً</li>
+            <li><i class="bi bi-check-circle-fill"></i> تحميل كل الفيديوهات</li>
+            <li><i class="bi bi-check-circle-fill"></i> دعم أولوية</li>
+            <li><i class="bi bi-check-circle-fill"></i> مشاريع تطبيقية</li>
+          </ul>
+          <button class="btn-pricing btn-pricing-primary">اشترك الآن</button>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in-up">
+        <div class="pricing-card">
+          <div class="pricing-name">للمؤسسات</div>
+          <div class="pricing-price">٣٩٩<span>/شهر</span></div>
+          <div class="pricing-desc">للشركات والمؤسسات التعليمية (حتى ٢٠ مستخدم)</div>
+          <ul class="pricing-list">
+            <li><i class="bi bi-check-circle-fill"></i> كل مميزات الاحترافية</li>
+            <li><i class="bi bi-check-circle-fill"></i> لوحة تحكم الشركات</li>
+            <li><i class="bi bi-check-circle-fill"></i> تقارير تفصيلية للموظفين</li>
+            <li><i class="bi bi-check-circle-fill"></i> مدرب مخصص</li>
+            <li><i class="bi bi-check-circle-fill"></i> شهادات بسم الشركة</li>
+          </ul>
+          <button class="btn-pricing btn-pricing-outline">تواصل معنا</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq">
+  <div class="container">
+    <div class="text-center mb-5 fade-in-up">
+      <div class="section-label">الأسئلة الشائعة</div>
+      <h2 class="section-title">لديك سؤال؟</h2>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8 fade-in-up">
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                هل يمكنني التعلم بالسرعة التي تناسبني؟
+              </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">بالتأكيد! جميع الكورسات مسجّلة ومتاحة في أي وقت. يمكنك التعلم في الليل أو النهار، وبالسرعة التي تريدها، والرجوع للدروس السابقة كلما احتجت.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                هل الشهادات معترف بها؟
+              </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">نعم! شهاداتنا معترف بها من عدد كبير من الشركات في المنطقة العربية والسوق الدولي. يمكنك إضافتها مباشرة لملف LinkedIn وسيرتك الذاتية.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                ماذا لو لم يعجبني الكورس؟
+              </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">نقدم ضمان استرداد كامل خلال ٣٠ يوماً بدون أي أسئلة. رضاك هو أولويتنا القصوى.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                هل يوجد محتوى باللغة العربية؟
+              </button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">المنصة مبنية خصيصاً للمتعلم العربي. جميع الكورسات مقدّمة بالعربية الفصحى أو العامية المفهومة، مع ترجمات وملخصات لمن يفضل الإنجليزية.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section">
+  <div class="container text-center">
+    <div class="fade-in-up">
+      <div style="font-size:3rem;margin-bottom:16px;">🚀</div>
+      <h2 class="cta-title">جاهز تبدأ رحلتك؟<br />الآن هو الوقت المثالي.</h2>
+      <p class="cta-sub mx-auto">انضم لأكثر من ٥٠,٠٠٠ طالب يبنون مستقبلهم مع نُوَر. الخطوة الأولى مجانية تماماً.</p>
+      <div class="d-flex gap-3 justify-content-center flex-wrap">
+        <button class="btn-cta-white">
+          <i class="bi bi-rocket-takeoff-fill"></i>
+          ابدأ مجاناً الآن
+        </button>
+        <button style="background:rgba(255,255,255,0.15);color:#fff;border:2px solid rgba(255,255,255,0.4);border-radius:12px;padding:15px 28px;font-size:1rem;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;transition:all 0.25s;" onmouseover="this.style.background='rgba(255,255,255,0.25)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">
+          <i class="bi bi-calendar-check"></i>
+          احجز جلسة مجانية
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">نُو<span>َر</span></div>
+        <p class="footer-desc">منصة التعلم الذكي الأولى بالعربية. نساعدك تبني مهاراتك وتحقق أهدافك المهنية من خلال محتوى عالمي بلمسة عربية أصيلة.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">المنصة</div>
+        <ul class="footer-links">
+          <li><a href="#">الكورسات</a></li>
+          <li><a href="#">المدربون</a></li>
+          <li><a href="#">المجتمع</a></li>
+          <li><a href="#">الأسعار</a></li>
+          <li><a href="#">المدونة</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">الشركة</div>
+        <ul class="footer-links">
+          <li><a href="#">من نحن</a></li>
+          <li><a href="#">وظائف</a></li>
+          <li><a href="#">الشركاء</a></li>
+          <li><a href="#">الأخبار</a></li>
+          <li><a href="#">تواصل معنا</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">الدعم</div>
+        <ul class="footer-links">
+          <li><a href="#">مركز المساعدة</a></li>
+          <li><a href="#">سياسة الخصوصية</a></li>
+          <li><a href="#">الشروط والأحكام</a></li>
+          <li><a href="#">سياسة الاسترداد</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">التطبيق</div>
+        <ul class="footer-links">
+          <li><a href="#">iOS App</a></li>
+          <li><a href="#">Android App</a></li>
+          <li><a href="#">Web App</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© ٢٠٢٥ نُوَر للتعليم الإلكتروني. جميع الحقوق محفوظة.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+ 
+</script>
+<script src="Script.js"></script>
+
+</body>
+</html>
